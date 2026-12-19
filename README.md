@@ -439,3 +439,11 @@ npm test
 
 - **1.0.0:** primeira versão no Kubernetes (imagem única, banco PostgreSQL, 2 réplicas).
 - **1.0.1:** o cabeçalho passa a exibir a versão da aplicação.
+## Kubernetes: escala, recuperação, atualização e rollback
+
+O roteiro da Atividade Integradora 2 está em [`docs/integradora-2.md`](docs/integradora-2.md).
+Para repetir a demonstração e gerar as evidências em `docs/evidencias/integradora2/`:
+
+```bash
+bash scripts/demo-integradora2.sh
+```
