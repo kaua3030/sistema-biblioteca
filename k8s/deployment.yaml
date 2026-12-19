@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: sistema-biblioteca
+  annotations:
+    kubernetes.io/change-cause: "versao 1.0.0"
 spec:
   replicas: 2
   selector:
