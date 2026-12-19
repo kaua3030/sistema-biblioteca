@@ -1,0 +1,36 @@
+### Rollback para a versao 1.0.0
+### 2026-12-19 18:02:56 -0300
+
+$ kubectl rollout undo deployment/sistema-biblioteca
+Warning: resource deployments/sistema-biblioteca was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/sistema-biblioteca rolled back
+
+$ kubectl rollout status deployment/sistema-biblioteca --timeout=240s
+Waiting for deployment "sistema-biblioteca" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 old replicas are pending termination...
+deployment "sistema-biblioteca" successfully rolled out
+
+$ kubectl get pods -l app=sistema-biblioteca -o wide
+NAME                                  READY   STATUS        RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+sistema-biblioteca-665f85f55-5hx79    1/1     Running       0          7s    10.42.0.19   biblioteca   <none>           <none>
+sistema-biblioteca-665f85f55-xtg7r    1/1     Running       0          15s   10.42.0.18   biblioteca   <none>           <none>
+sistema-biblioteca-6685d85f68-qv7hl   1/1     Terminating   0          36s   10.42.0.16   biblioteca   <none>           <none>
+
+$ kubectl get deployment sistema-biblioteca -o jsonpath={.spec.template.spec.containers[0].image}{"\n"}
+ghcr.io/vitorcruz1520-cloud/sistema-biblioteca:1.0.0
+
+$ kubectl rollout history deployment/sistema-biblioteca
+deployment.apps/sistema-biblioteca 
+REVISION  CHANGE-CAUSE
+2         versao 1.0.1: exibe a versao no cabecalho
+3         versao 1.0.0
+
+
+$ curl -s http://127.0.0.1:8088/api/health
+{"status":"ok","servico":"biblioteca-api"}
+$ curl -s http://127.0.0.1:8088/assets/index-C30COOQ_.js | grep -o 'acervo[^"]*'
+acervo

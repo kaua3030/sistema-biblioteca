@@ -1,0 +1,37 @@
+### Atualizacao do Deployment para a imagem 1.0.1
+### 2026-12-19 18:02:35 -0300
+
+$ kubectl set image deployment/sistema-biblioteca biblioteca=ghcr.io/vitorcruz1520-cloud/sistema-biblioteca:1.0.1
+deployment.apps/sistema-biblioteca image updated
+
+$ kubectl annotate deployment/sistema-biblioteca kubernetes.io/change-cause=versao 1.0.1: exibe a versao no cabecalho --overwrite
+deployment.apps/sistema-biblioteca annotated
+
+$ kubectl rollout status deployment/sistema-biblioteca --timeout=240s
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 old replicas are pending termination...
+deployment "sistema-biblioteca" successfully rolled out
+
+$ kubectl get pods -l app=sistema-biblioteca -o wide
+NAME                                  READY   STATUS        RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+sistema-biblioteca-665f85f55-lqcsz    1/1     Terminating   0          59s   10.42.0.12   biblioteca   <none>           <none>
+sistema-biblioteca-6685d85f68-qv7hl   1/1     Running       0          18s   10.42.0.16   biblioteca   <none>           <none>
+sistema-biblioteca-6685d85f68-v4dsv   1/1     Running       0          8s    10.42.0.17   biblioteca   <none>           <none>
+
+$ kubectl get deployment sistema-biblioteca -o jsonpath={.spec.template.spec.containers[0].image}{"\n"}
+ghcr.io/vitorcruz1520-cloud/sistema-biblioteca:1.0.1
+
+$ kubectl rollout history deployment/sistema-biblioteca
+deployment.apps/sistema-biblioteca 
+REVISION  CHANGE-CAUSE
+1         versao 1.0.0
+2         versao 1.0.1: exibe a versao no cabecalho
+
+
+$ curl -s http://127.0.0.1:8088/api/health
+{"status":"ok","servico":"biblioteca-api"}
+$ curl -s http://127.0.0.1:8088/assets/index-B1OHGO-F.js | grep -o 'acervo[^"]*'
+acervo — versão 1.0.1
