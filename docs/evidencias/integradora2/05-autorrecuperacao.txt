@@ -1,0 +1,23 @@
+### Exclusao manual de um Pod e recriacao automatica
+### 2026-12-19 18:02:27 -0300
+
+$ kubectl get pods -l app=sistema-biblioteca
+NAME                                 READY   STATUS    RESTARTS   AGE
+sistema-biblioteca-665f85f55-ct7sh   1/1     Running   0          33s
+sistema-biblioteca-665f85f55-lqcsz   1/1     Running   0          33s
+
+$ kubectl delete pod sistema-biblioteca-665f85f55-ct7sh
+pod "sistema-biblioteca-665f85f55-ct7sh" deleted from default namespace
+
+$ kubectl rollout status deployment/sistema-biblioteca --timeout=240s
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 of 2 updated replicas are available...
+deployment "sistema-biblioteca" successfully rolled out
+
+$ kubectl get pods -l app=sistema-biblioteca -o wide
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+sistema-biblioteca-665f85f55-hvkbl   1/1     Running   0          8s    10.42.0.15   biblioteca   <none>           <none>
+sistema-biblioteca-665f85f55-lqcsz   1/1     Running   0          41s   10.42.0.12   biblioteca   <none>           <none>
+
+$ kubectl get deployment sistema-biblioteca
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+sistema-biblioteca   2/2     2            2           41s

@@ -1,0 +1,22 @@
+### Escalando de 2 para 4 replicas
+### 2026-12-19 18:02:05 -0300
+
+$ kubectl scale deployment/sistema-biblioteca --replicas=4
+deployment.apps/sistema-biblioteca scaled
+
+$ kubectl rollout status deployment/sistema-biblioteca --timeout=240s
+Waiting for deployment "sistema-biblioteca" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 3 of 4 updated replicas are available...
+deployment "sistema-biblioteca" successfully rolled out
+
+$ kubectl get deployment sistema-biblioteca
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+sistema-biblioteca   4/4     4            4           18s
+
+$ kubectl get pods -l app=sistema-biblioteca -o wide
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+sistema-biblioteca-665f85f55-bsxfp   1/1     Running   0          7s    10.42.0.14   biblioteca   <none>           <none>
+sistema-biblioteca-665f85f55-ct7sh   1/1     Running   0          18s   10.42.0.11   biblioteca   <none>           <none>
+sistema-biblioteca-665f85f55-lqcsz   1/1     Running   0          18s   10.42.0.12   biblioteca   <none>           <none>
+sistema-biblioteca-665f85f55-mw59d   1/1     Running   0          7s    10.42.0.13   biblioteca   <none>           <none>
