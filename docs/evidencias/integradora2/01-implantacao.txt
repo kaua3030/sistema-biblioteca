@@ -1,0 +1,26 @@
+### Implantacao da versao 1.0.0 (2 replicas)
+### 2026-12-19 18:01:44 -0300
+
+$ kubectl get secret biblioteca-db-secret
+NAME                   TYPE     DATA   AGE
+biblioteca-db-secret   Opaque   3      0s
+
+$ kubectl apply -f k8s/postgres.yaml
+persistentvolumeclaim/biblioteca-db-pvc created
+deployment.apps/biblioteca-db created
+service/biblioteca-db created
+
+$ kubectl rollout status deployment/biblioteca-db --timeout=180s
+Waiting for deployment "biblioteca-db" rollout to finish: 0 of 1 updated replicas are available...
+deployment "biblioteca-db" successfully rolled out
+
+$ kubectl apply -f k8s/deployment.yaml
+deployment.apps/sistema-biblioteca created
+
+$ kubectl apply -f k8s/service.yaml
+service/sistema-biblioteca-service created
+
+$ kubectl rollout status deployment/sistema-biblioteca --timeout=240s
+Waiting for deployment "sistema-biblioteca" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "sistema-biblioteca" rollout to finish: 1 of 2 updated replicas are available...
+deployment "sistema-biblioteca" successfully rolled out

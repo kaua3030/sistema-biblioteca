@@ -1,0 +1,20 @@
+### Verificacao de Pods, Deployment e Service
+### 2026-12-19 18:02:01 -0300
+
+$ kubectl get deployment sistema-biblioteca -o wide
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                 SELECTOR
+sistema-biblioteca   2/2     2            2           7s    biblioteca   ghcr.io/vitorcruz1520-cloud/sistema-biblioteca:1.0.0   app=sistema-biblioteca
+
+$ kubectl get pods -l app=sistema-biblioteca -o wide
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+sistema-biblioteca-665f85f55-ct7sh   1/1     Running   0          7s    10.42.0.11   biblioteca   <none>           <none>
+sistema-biblioteca-665f85f55-lqcsz   1/1     Running   0          7s    10.42.0.12   biblioteca   <none>           <none>
+
+$ kubectl get service sistema-biblioteca-service
+NAME                         TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE
+sistema-biblioteca-service   ClusterIP   10.43.46.55   <none>        80/TCP    7s
+
+$ curl -s http://127.0.0.1:8088/api/health
+{"status":"ok","servico":"biblioteca-api"}
+$ curl -s http://127.0.0.1:8088/assets/index-C30COOQ_.js | grep -o 'acervo[^"]*'
+acervo

@@ -1,0 +1,12 @@
+### Ambiente do cluster
+### 2026-12-19 18:01:44 -0300
+
+$ kubectl version
+Client Version: v1.38.0
+Kustomize Version: v5.8.3
+Server Version: v1.33.4+k3s1
+Warning: version difference between client (1.38) and server (1.33) exceeds the supported minor version skew of +/-1
+
+$ kubectl get nodes -o wide
+NAME         STATUS   ROLES                  AGE     VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME
+biblioteca   Ready    control-plane,master   2m52s   v1.33.4+k3s1   192.0.2.2     <none>        Ubuntu 24.04.5 LTS   6.18.44-fc-v3140   docker://29.10.1
